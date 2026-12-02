@@ -63,6 +63,19 @@ export const galleries: Record<string, Photo[]> = {
     { src: "/images/casa24-5.jpg", cap: "Casa 24 · Palmeras y arquitectura blanca" },
     { src: "/images/casa24-6.jpg", cap: "Casa 24 · Rincón verde junto a la alberca" },
   ],
+  cachecache: [
+    { src: "/images/cachecache-1.jpg", cap: "Cache Cache · Coctel en lata frente al neón" },
+    { src: "/images/cachecache-2.jpg", cap: "Cache Cache · Trago cítrico con hierbabuena" },
+    { src: "/images/cachecache-3.jpg", cap: "Cache Cache · Coctel de la casa con micrófono vintage" },
+    { src: "/images/cachecache-4.jpg", cap: "Cache Cache · Detalles de la barra" },
+  ],
+  paseos: [
+    { src: "/images/paseos-1.jpg", cap: "Paseos · La Laguna de los Siete Colores desde el aire" },
+    { src: "/images/paseos-2.jpg", cap: "Paseos · Veleros listos en el muelle" },
+    { src: "/images/paseos-3.jpg", cap: "Paseos · Remando al atardecer sobre la laguna" },
+    { src: "/images/paseos-4.jpg", cap: "Paseos · La lancha lista para salir" },
+    { src: "/images/paseos-5.jpg", cap: "Paseos · Atardecer desde el muelle" },
+  ],
 };
 
 // ---- Hospedaje ----
@@ -153,32 +166,45 @@ export const restaurants: Dining[] = [
     name: "Cache Cache",
     cui: "Bar · lounge",
     desc: "Coctelería y zona lounge para terminar el día. Reservable para grupos.",
-    gallery: null,
-    cover: null,
+    gallery: "cachecache",
+    cover: "/images/cachecache-1.jpg",
     tone: "t4",
   },
 ];
 
 // ---- Paseos por la laguna ----
-export type Tour = { name: string; cui: string; desc: string; tone: string };
+export type Tour = {
+  name: string;
+  cui: string;
+  desc: string;
+  gallery: string | null;
+  cover: string | null;
+  tone: string;
+};
 
 export const tours: Tour[] = [
   {
     name: "Tour 7 Colores",
     cui: "4 horas · snorkel + refrigerio",
     desc: "Recorrido por los cenotes principales de la laguna. Incluye equipo de snorkel y un refrigerio a bordo.",
+    gallery: "paseos",
+    cover: "/images/paseos-1.jpg",
     tone: "t3",
   },
   {
     name: "Atardecer en velero",
     cui: "2 horas · fines de semana",
     desc: "Paseo en velero para ver la puesta de sol sobre el agua. Mínimo dos personas.",
+    gallery: "paseos",
+    cover: "/images/paseos-2.jpg",
     tone: "t4",
   },
   {
     name: "Renta de embarcaciones",
     cui: "Renta por hora",
     desc: "¿Prefieres tu propio recorrido? Renta el catamarán, la lancha o el velero por hora para armar tu día en la laguna.",
+    gallery: "paseos",
+    cover: "/images/paseos-4.jpg",
     tone: "t1",
   },
 ];
